@@ -1,0 +1,194 @@
+\documentclass[11pt, a4paper]{article}
+
+% --- Packages ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\usepackage{titlesec}
+\usepackage{booktabs} % For professional tables
+\usepackage{enumitem} % For better list control
+\usepackage{hyperref} % For clickable links
+\usepackage{fancyhdr} % For headers/footers
+\usepackage{graphicx} % For images
+\usepackage{xcolor}   % For color definitions
+\usepackage{tabularx} % For full-width tables
+
+% --- Configuration ---
+\geometry{left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm}
+\hypersetup{
+	colorlinks=true,
+	linkcolor=darkgray,
+	filecolor=magenta,      
+	urlcolor=blue,
+}
+\definecolor{fraunhoferblue}{RGB}{0, 89, 155} % Approximate corporate blue
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+
+% --- FIX: Increase Headheight for FancyHDR ---
+\setlength{\headheight}{14pt} 
+
+% --- Header/Footer ---
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textbf{Project:} Adaptive Cognitive Load Mitigation}
+\rhead{Rev. 1.0}
+\lfoot{\textit{SRS - Confidential}}
+\rfoot{Page \thepage}
+
+% --- Title Page Info ---
+\title{
+	\vspace{2cm}
+	\textbf{\huge \color{fraunhoferblue} Software \& System Requirements Specification (SRS)} \\
+	\vspace{0.5cm}
+	\Large Project: Closed-Loop Cognitive Load Mitigation via Real-Time Adaptive Vehicle Dynamics and HMI using Edge Intelligence
+	\vspace{2cm}
+}
+\author{
+	\textbf{Author:} M. Amansour \\
+	\textit{Target Audience: Fraunhofer, ALTEN, Automotive R\&D}
+}
+\date{\today}
+
+% --- Document Start ---
+\begin{document}
+	
+	\maketitle
+	\thispagestyle{empty}
+	\newpage
+	
+	\tableofcontents
+	\newpage
+	
+	% --------------------------------------------------------------------------
+	\section{Introduction}
+	
+	\subsection{Purpose}
+	This document specifies the requirements, architecture, tools, and constraints for a research-oriented prototype that estimates driver cognitive load in real-time and mitigates overload by adapting vehicle behavior and human–machine interface (HMI) responses.
+	
+	The project demonstrates:
+	\begin{itemize}[noitemsep]
+		\item Closed-loop control logic
+		\item Processor-in-the-Loop (PIL) validation
+		\item Edge-based machine learning (TinyML)
+		\item Automotive functional safety awareness (ISO 26262 principles)
+	\end{itemize}
+	
+	\subsection{Scope}
+	The system is implemented as a vehicle-driving simulation and control prototype, employing a \textbf{Processor-in-the-Loop (PIL)} architecture:
+	\begin{itemize}
+		\item \textbf{Plant Model:} Runs on a host PC (MATLAB/Simulink) simulating vehicle physics.
+		\item \textbf{ECU Node:} Implemented on a Raspberry Pi (Edge Controller) running inference and control logic.
+		\item \textbf{Driver Input:} Captured via a Samsung Galaxy Note 20 Ultra (IMU/Touch).
+	\end{itemize}
+	
+	Development tools include \textbf{Polyspace} for static code analysis (MISRA C compliance) and \textbf{GitHub Copilot Pro} for accelerated workflow.
+	
+	% --------------------------------------------------------------------------
+	\section{System Overview}
+	
+	\subsection{High-Level Concept}
+	The system operates as a closed feedback loop that:
+	\begin{enumerate}
+		\item \textbf{Observes} driver behavior (steering entropy, reaction time).
+		\item \textbf{Estimates} cognitive load (Low/Medium/High).
+		\item \textbf{Adapts} vehicle dynamics (e.g., enable Lane Keeping) and HMI (e.g., suppress notifications).
+		\item \textbf{Monitors} the effect of mitigation to refine assistance.
+	\end{enumerate}
+	
+	\subsection{Target Use Case}
+	\textbf{Scenario:} A driver experiencing high mental workload (e.g., complex navigation + multitasking). \\
+	\textbf{Trigger:} System detects behavioral entropy exceeding safety thresholds. \\
+	\textbf{Action:} Non-essential interactions are reduced; lateral control assistance is increased. \\
+	\textbf{Recovery:} Normal behavior is restored once the load decreases.
+	
+	% --------------------------------------------------------------------------
+	\section{System Architecture}
+	
+	\subsection{Hardware Components}
+	
+	\begin{description}
+		\item[Raspberry Pi (ECU Node):] Acts as the embedded controller. It executes the compiled inference model (TinyML), processes sensor data, and issues CAN-like control messages.
+		\item[Raspberry Pi Touchscreen (HMI):] Displays the instrument cluster. It features an adaptive layout that simplifies during high-load states.
+		\item[Samsung Galaxy Note 20 Ultra (Sensor Node):] Acts as the "Steering Wheel" and "Driver Monitor." It streams accelerometer (steering angle) and touch interaction timing via UDP.
+		\item[Host PC (Plant Simulation):] Runs the MATLAB/Simulink vehicle dynamics model. It receives control signals from the Pi and returns vehicle state vectors.
+	\end{description}
+	
+	% --- Note the use of \& below ---
+	\subsection{Software \& Tools Stack}
+	
+	\begin{table}[h]
+		\centering
+		\begin{tabularx}{\textwidth}{@{} l X @{}}
+			\toprule
+			\textbf{Component} & \textbf{Role} \\
+			\midrule
+			MATLAB / Simulink & Plant modeling, control algorithm design, and code generation. \\
+			MATLAB Driving Toolbox & Vehicle dynamics and scenario simulation. \\
+			Polyspace & \textbf{Critical:} Static analysis for MISRA C:2012 compliance and runtime error detection. \\
+			Visual Studio & Embedded C++ development. \\
+			TensorFlow Lite (Micro) & Edge inference engine for the Raspberry Pi. \\
+			\bottomrule
+		\end{tabularx}
+	\end{table}
+	
+	% --------------------------------------------------------------------------
+	\section{Functional Requirements}
+	
+	\subsection{Driver Input \& Feature Extraction}
+	\begin{itemize}
+		\item \textbf{FR-1:} The system shall collect driver signals including interaction latency, steering reversal rate (SRR), and motion irregularity via UDP/Wi-Fi.
+		\item \textbf{FR-2:} Signals shall be preprocessed using windowed statistical analysis (Running Variance, Entropy) and normalized before inference.
+	\end{itemize}
+	
+	\subsection{Cognitive Load Estimation}
+	\begin{itemize}
+		\item \textbf{FR-3:} The system shall estimate driver cognitive load into discrete states: \texttt{LOW}, \texttt{MEDIUM}, \texttt{HIGH}.
+		\item \textbf{FR-4:} The estimation model shall utilize a lightweight algorithm (e.g., Random Forest or Quantized Neural Network) optimized for latency <10ms.
+		\item \textbf{FR-5 (Calibration):} The system shall include a "Calibration Mode" utilizing an \textit{n-back} auditory task to establish a baseline for high-load behavior.
+	\end{itemize}
+	
+	\subsection{Closed-Loop Mitigation Logic}
+	\begin{itemize}
+		\item \textbf{FR-6:} Upon detecting \texttt{HIGH} load, the system shall transmit a control flag to the Plant Model to increase "Steering Stiffness" or enable "Lane Keep Assist."
+		\item \textbf{FR-7:} Upon detecting \texttt{HIGH} load, the HMI shall suppress non-critical elements (e.g., media info, incoming call notifications).
+		\item \textbf{FR-8:} Transition between states shall be smoothed (hysteresis) to prevent rapid toggling of assistance features.
+	\end{itemize}
+	
+	% --------------------------------------------------------------------------
+	\section{Non-Functional Requirements}
+	
+	\subsection{Performance}
+	\begin{itemize}
+		\item \textbf{NFR-1 (Real-Time):} End-to-end latency (Sensor $\rightarrow$ Actuation) shall be $< 100$ ms.
+		\item \textbf{NFR-2 (Fail-Safe):} Loss of Sensor Node connection shall trigger an immediate "Fail-Operational" safe state.
+	\end{itemize}
+	
+	% --- Note the use of \& below ---
+	\subsection{Safety \& Reliability (ISO 26262 Alignment)}
+	\begin{itemize}
+		\item \textbf{NFR-3 (Code Quality):} All generated embedded C/C++ code shall be checked against \textbf{MISRA C:2012} guidelines using Polyspace.
+		\item \textbf{NFR-4 (Determinism):} The control loop shall execute on a fixed time-step (e.g., 20ms) to ensure deterministic behavior.
+	\end{itemize}
+	
+	% --------------------------------------------------------------------------
+	% --- Note the use of \& below ---
+	\section{Verification \& Validation Plan}
+	
+	\subsection{V-Model Implementation}
+	This project follows the automotive V-Model:
+	\begin{enumerate}
+		\item \textbf{Model-in-the-Loop (MIL):} Validation of control logic within Simulink.
+		\item \textbf{Software-in-the-Loop (SIL):} Validation of generated C code on the host PC.
+		\item \textbf{Processor-in-the-Loop (PIL):} Validation of cross-compiled code running on the Raspberry Pi target, communicating with the Simulink host.
+	\end{enumerate}
+	
+	% --------------------------------------------------------------------------
+	\section{Expected Outcomes}
+	\begin{itemize}
+		\item A working Proof-of-Concept (PoC) demonstrating real-time load estimation.
+		\item A Polyspace report certifying code safety and standard compliance.
+		\item A video demonstration of the "Closed Loop" effect: Driver gets distracted $\rightarrow$ UI simplifies $\rightarrow$ Car stabilizes.
+	\end{itemize}
+	
+\end{document}

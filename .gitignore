@@ -1,0 +1,332 @@
+# ============================================================================
+# Closed-Loop Cognitive Load Mitigation - .gitignore
+# ============================================================================
+# Separates public/open-source code from internal/proprietary files
+# Excludes build artifacts, temporary files, and environment-specific configs
+
+# ==========================
+# INTERNAL & PROPRIETARY
+# ==========================
+.internal/
+**/internal/
+*.proprietary
+*.confidential
+*_internal.*
+*_proprietary.*
+
+# Credentials & API Keys
+*.key
+*.pem
+*.env
+.env.*
+secrets/
+credentials/
+
+# ==========================
+# MATLAB & SIMULINK
+# ==========================
+# Generated files
+*.autosave
+*.slxc
+*.mexw64
+*.mexa64
+*.mexmaci64
+slprj/
+*.slxp
+sldvData/
+codegen/
+
+# Cache and artifacts
+*.cache
+matlab_crash_dump.*
+*.asv
+*.mldatx
+
+# Simulink specific
+*.r20**/
+*.r202**/
+ModelAdvisorData/
+slcoverage/
+
+# Code generation outputs (keep source, ignore generated)
+*_ert_rtw/
+*_grt_rtw/
+ert_main.c
+rt_*.c
+buildInfo.mat
+
+# ==========================
+# PYTHON & ML
+# ==========================
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+*.virtualenv
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Distribution / packaging
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ML Models (large files - use Git LFS or ignore)
+*.h5
+*.pkl
+*.pickle
+*.joblib
+*.ckpt
+*.pb
+# Keep only final exported TFLite models
+# models/trained/*.h5
+# models/trained/*.pb
+
+# TensorFlow/PyTorch
+*.tfrecord
+*.tflite.log
+tensorboard_logs/
+runs/
+mlruns/
+
+# ==========================
+# C/C++ & EMBEDDED
+# ==========================
+# Prerequisites
+*.d
+
+# Compiled Object files
+*.slo
+*.lo
+*.o
+*.obj
+
+# Precompiled Headers
+*.gch
+*.pch
+
+# Compiled Dynamic libraries
+*.so
+*.dylib
+*.dll
+
+# Fortran module files
+*.mod
+*.smod
+
+# Compiled Static libraries
+*.lai
+*.la
+*.a
+*.lib
+
+# Executables
+*.exe
+*.out
+*.app
+*.elf
+*.hex
+*.bin
+
+# Build directories
+build/
+Build/
+BUILD/
+out/
+Out/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+*.cmake
+!CMakeLists.txt
+
+# Raspberry Pi specific
+*.img
+*.dtb
+
+# ==========================
+# POLYSPACE & STATIC ANALYSIS
+# ==========================
+polyspace_results/
+*.pspj
+*.psp
+*.psj
+*.psd
+coverage_results/
+
+# ==========================
+# LATEX & DOCUMENTATION
+# ==========================
+# LaTeX auxiliary files
+*.aux
+*.lof
+*.log
+*.lot
+*.fls
+*.out
+*.toc
+*.fmt
+*.fot
+*.cb
+*.cb2
+*.lb
+*.synctex.gz
+*.synctex(busy)
+*.pdfsync
+*.bbl
+*.bcf
+*.blg
+*.run.xml
+*.fdb_latexmk
+*.nav
+*.snm
+*.vrb
+*.xdv
+
+# LaTeX build outputs (keep source .tex, ignore compiled)
+# Optionally keep final PDFs: !docs/*.pdf
+
+# ==========================
+# DATA FILES
+# ==========================
+# Raw data (large, not for version control)
+data/raw/*.csv
+data/raw/*.mat
+data/raw/*.bin
+data/raw/*.dat
+data/processed/*.npy
+data/processed/*.npz
+
+# Exception: Keep sample/test data
+!data/raw/sample_*.csv
+!data/processed/test_*.npy
+
+# Keep data README files
+!data/**/README.md
+
+# ==========================
+# IDE & EDITOR
+# ==========================
+# VS Code
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.vcxproj.filters
+*.vcxproj.user
+
+# JetBrains (PyCharm, CLion)
+.idea/
+*.iml
+*.iws
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# ==========================
+# OPERATING SYSTEM
+# ==========================
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Linux
+*~
+.nfs*
+
+# ==========================
+# TEMPORARY & LOGS
+# ==========================
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+*.bak
+*.backup
+*.old
+logs/
+*.log
+*.log.*
+
+# ==========================
+# HARDWARE & DEPLOYMENT
+# ==========================
+# Hardware configs (device-specific, not portable)
+hardware/*.local
+*.device.json
+
+# Deployment artifacts
+deploy/*.img
+deploy/*.tar.gz
+raspberrypi_*.backup
+
+# ==========================
+# MISC
+# ==========================
+# Archives
+*.zip
+*.tar
+*.tar.gz
+*.rar
+*.7z
+
+# Node modules (if using any JS tools)
+node_modules/
+
+# Test outputs
+test_results/
+*.test.log
+
+# Coverage reports
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+
+# Profiling
+*.prof
+*.lprof

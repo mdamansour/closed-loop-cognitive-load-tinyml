@@ -1,0 +1,64 @@
+# EditorConfig for Closed-Loop Cognitive Load Mitigation Project
+# Ensures consistent coding styles across different editors and IDEs
+# https://editorconfig.org
+
+root = true
+
+# Default settings for all files
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+# Python files
+[*.py]
+indent_size = 4
+max_line_length = 100
+
+# C/C++ files (MISRA C compliance considerations)
+[*.{c,cpp,h,hpp}]
+indent_size = 4
+max_line_length = 120
+
+# MATLAB files
+[*.m]
+indent_size = 4
+max_line_length = 100
+
+# LaTeX files
+[*.tex]
+indent_size = 2
+max_line_length = 100
+
+# Markdown files
+[*.md]
+trim_trailing_whitespace = false
+max_line_length = 80
+
+# YAML files
+[*.{yaml,yml}]
+indent_size = 2
+
+# JSON files
+[*.json]
+indent_size = 2
+
+# XML files (Simulink models)
+[*.{xml,slx}]
+indent_size = 2
+
+# Shell scripts
+[*.sh]
+indent_size = 2
+end_of_line = lf
+
+# Batch/PowerShell scripts
+[*.{bat,ps1}]
+end_of_line = crlf
+
+# Makefiles require tabs
+[Makefile]
+indent_style = tab
